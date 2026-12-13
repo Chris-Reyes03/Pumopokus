@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
+import AccountButton from './account/AccountButton'
 import LanguageToggle from './LanguageToggle'
 import ThemeToggle from './ThemeToggle'
 import { SlidersIcon, TomatoMark } from './icons'
@@ -34,6 +35,7 @@ export default function Header({ onOpenSettings }) {
             <SlidersIcon className="size-4" />
             <span className="hidden text-xs font-semibold sm:inline">{t('nav.settings')}</span>
           </button>
+          <AccountButton />
         </nav>
       </div>
     </header>

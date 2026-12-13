@@ -51,6 +51,14 @@ export function normalizeTasks(raw, subjectIds) {
     if (!id || seen.has(id)) continue
     const name = normalizeName(item.name, MAX_TASK_NAME)
     if (!name) continue
+    const createdAt =
+      typeof item.createdAt === 'string' && !Number.isNaN(Date.parse(item.createdAt))
+        ? item.createdAt
+        : new Date().toISOString()
+    const updatedAt =
+      typeof item.updatedAt === 'string' && !Number.isNaN(Date.parse(item.updatedAt))
+        ? item.updatedAt
+        : createdAt
 
     tasks.push({
       id,
@@ -61,10 +69,8 @@ export function normalizeTasks(raw, subjectIds) {
         ? Math.max(0, Math.floor(item.completedPomodoros))
         : 0,
       done: Boolean(item.done),
-      createdAt:
-        typeof item.createdAt === 'string' && !Number.isNaN(Date.parse(item.createdAt))
-          ? item.createdAt
-          : new Date().toISOString(),
+      createdAt,
+      updatedAt,
     })
     seen.add(id)
   }

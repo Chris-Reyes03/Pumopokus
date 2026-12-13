@@ -4,23 +4,26 @@ A Pomodoro timer for students, built with Filipino students in mind. PUMOPOKUS k
 simple, colorful, mode-based feel of a classic Pomodoro app while adding a warm local identity,
 bilingual UI, and a foundation for study rooms, notifications, and leaderboards.
 
-Phases 1–6 are complete: core timer, tasks with subject tags, session logging, reward quotes,
+Phases 1–7 are complete: core timer, tasks with subject tags, session logging, reward quotes,
 settings, themes, i18n, local focus stats (daily streak, today’s minutes, and a 26-week heatmap),
 a reports panel with a session history, weekly and per-subject charts, an exam countdown, a
-study-sounds mixer with a light data mode, round-end notifications, and an installable PWA that
-works offline after the first visit. The app works fully without an account; accounts arrive in
-Phase 7.
+study-sounds mixer with a light data mode, round-end notifications, an installable PWA that
+works offline after the first visit, and optional Google accounts with cloud sync. The app works
+fully without an account or Supabase keys; cloud sync only turns on when the environment
+variables are set.
 
 ## Stack
 
 - React 19 + Vite 8 (JavaScript)
 - Tailwind CSS 4 via `@tailwindcss/vite` (theme tokens live in `src/styles/index.css`)
 - React Router, Zustand, i18next / react-i18next
+- Supabase (`@supabase/supabase-js`) for optional auth and cloud sync
 - Vitest, ESLint (flat config), Prettier
 - Deploy target: Vercel (`vercel.json` adds the SPA rewrite)
 
-Supabase is not connected yet. `src/services/storage.js` is the only persistence layer, so a
-Supabase-backed implementation can be added later without touching components.
+`src/services/storage.js` is the offline source of truth: guest data under `pumopokus.*`, and
+each signed-in account under `pumopokus.<uid>.*`. `src/services/cloudSync.js` mirrors that data
+to Supabase and restores the guest data on sign-out.
 
 ## Getting started
 
@@ -31,7 +34,8 @@ npm run dev
 
 Open the printed local URL (Vite defaults to http://localhost:5173).
 
-Optional: copy `.env.example` to `.env` and fill in Supabase keys. They are unused until Phase 7.
+Optional: copy `.env.example` to `.env` and fill in the Supabase URL and publishable key to
+enable accounts. Without them the app stays local-only and every feature still works.
 
 ### Scripts
 
@@ -128,24 +132,53 @@ No visible “Round 1 of 4” counter is shown, so a session never feels mandato
   notifications require an installed PWA on 16.4+, and closed-tab notifications would need a
   push server, which is out of scope
 
+## Phase 7 features
+
+- Optional Google sign-in from the header; without Supabase env vars the account button and all
+  network calls are skipped
+- Guest data stays untouched. On the first sign-in, guest data is uploaded only when the cloud
+  account is empty; otherwise the cloud data is loaded and the guest data is restored on sign-out
+- Account-scoped local cache (`pumopokus.<uid>.*`) keeps one account’s data from leaking into
+  another
+- Syncs settings, exam date, custom subjects, tasks, and focus sessions; the timer never waits on
+  the network, and failed writes retry on the next change or when the tab comes back online
+- Last-write-wins by task `updatedAt`; sessions and subjects are unioned by id; cloud settings and
+  exam date win once the account has data
+
+### Phase 7 setup
+
+1. Create a Supabase project and enable the Google provider under Authentication → Providers.
+   Add the Google OAuth client ID and secret there (never in a `VITE_*` variable).
+2. Add the Supabase callback `https://<project-ref>.supabase.co/auth/v1/callback` as an
+   authorized redirect URI in Google Cloud, with `http://localhost:5173` and your production
+   origin as authorized JavaScript origins.
+3. In Supabase → Authentication → URL Configuration, set the Site URL to your production URL and
+   allow `http://localhost:5173/**` and `https://<your-domain>/**`.
+4. Run `supabase/migrations/0001_init.sql` in the Supabase SQL Editor. It creates the normalized
+   tables and row-level security policies.
+5. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` locally (`.env`) and in Vercel for
+   Production and Preview.
+
 ## Project structure
 
 ```
 src/
   components/        AppShell, Header, Timer, ModeTabs, TimerControls, RewardModal,
                      AmbientMixer, StatsPanel, ReportsPanel, Heatmap, StreakBadge,
-                     ThemeToggle, LanguageToggle, ui/, settings/ (floating dialog), icons/
+                     ThemeToggle, LanguageToggle, ui/, settings/ (floating dialog),
+                     account/ (sign-in dialog), icons/
   components/reports/ ExamCountdown, WeeklyChart, SubjectBreakdown, SessionHistory
   components/tasks/  TaskList, TaskForm, TaskItem, SubjectSelect
   components/landing/ StudyGuide and SiteFooter (below-the-fold content)
   pages/             Home
   store/             timerStore, taskStore, sessionStore, rewardStore, settingsStore,
-                     examStore
-  services/          storage (versioned localStorage), audioContext (shared WebAudio),
+                     examStore, authStore
+  services/          storage (versioned localStorage), supabase (optional client),
+                     cloudSync (pull/merge/push), audioContext (shared WebAudio),
                      chime, ambience (synthesized study sounds), notifications
                      (permission + round-end system notifications)
   hooks/             useTimer, useTheme, useDocumentTitle, useLanguage, useSpacebar,
-                     useFocusStats, useReports
+                     useFocusStats, useReports, useCloudSync
   utils/             timer math, settings, task/session normalization, quotes, stats
                      (day keys, daily aggregates, streaks, heatmap), reports (weekly,
                      subject, exam, session history)
@@ -158,6 +191,8 @@ public/
   manifest.webmanifest  PWA metadata and icon entries
   sw.js                 offline app-shell cache + notification click handler
   pwa-*.png, maskable-icon-*.png, apple-touch-icon-*.png, favicon.ico
+supabase/
+  migrations/0001_init.sql  normalized tables + RLS for Phase 7
 ```
 
 ### Design tokens
@@ -358,14 +393,16 @@ local calendar dates, so daylight-saving changes cannot shift the result.
    directory: `dist`.
 3. HTTPS is required for notifications and the service worker; Vercel serves both. The headers in
    `vercel.json` keep `/sw.js` revalidating and set the manifest content type.
-4. Add the Supabase environment variables in Phase 7.
+4. Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` for Production and Preview to enable
+   accounts and cloud sync.
 
 ## Stubbed or deferred
 
 | Item                                  | Status                                                                                                                                  |
 | ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| Supabase auth/data (Phase 7)          | Not connected; local storage only                                                                                                       |
+| Supabase auth/data (Phase 7)          | Optional; off unless `VITE_SUPABASE_*` are set. Local storage remains the offline source of truth                                       |
 | Payments (Phase 8)                    | Not started                                                                                                                             |
+| Multi-device merge conflicts          | Last-write-wins per task; a delete synced from another device is not merged back into an open tab                                       |
 | Timer restore after reload            | Deferred; the running timer still resets on reload                                                                                      |
 | Notifications while the app is closed | Out of scope; the timer is client-side and closed-tab notifications would need a push server                                            |
 | Study-sound playback verification     | Follow-up after Phase 6; see “Fix after Phase 6”                                                                                        |

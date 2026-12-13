@@ -1,5 +1,5 @@
 // shortcut: bump CACHE_NAME on releases to retire stale shells; add build-time precaching if this grows.
-const CACHE_NAME = 'pumopokus-v1'
+const CACHE_NAME = 'pumopokus-v2'
 const SHELL = [
   '/',
   '/index.html',

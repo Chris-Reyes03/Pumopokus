@@ -6,6 +6,19 @@
   "nav": {
     "settings": "Settings"
   },
+  "account": {
+    "label": "Account",
+    "signIn": "Sign in",
+    "title": "Account",
+    "subtitle": "Sign in with Google to sync your tasks, sessions, and settings across devices.",
+    "signedInAs": "Signed in as {{email}}",
+    "syncNote": "Your data syncs automatically while you are online.",
+    "syncError": "Sync is unavailable right now. Changes are saved on this device and will retry.",
+    "signOut": "Sign out",
+    "close": "Close account",
+    "continueWithGoogle": "Continue with Google",
+    "signInError": "Could not sign in. Please try again."
+  },
   "modes": {
     "pomodoro": "Pomodoro",
     "shortBreak": "Short break",

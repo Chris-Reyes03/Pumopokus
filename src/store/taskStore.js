@@ -24,6 +24,7 @@ export const useTaskStore = create((set, get) => {
       const clean = cleanName(name, MAX_TASK_NAME)
       if (!clean) return null
 
+      const now = new Date().toISOString()
       const task = {
         id: createId('task'),
         name: clean,
@@ -31,7 +32,8 @@ export const useTaskStore = create((set, get) => {
         estimate: clampEstimate(estimate),
         completedPomodoros: 0,
         done: false,
-        createdAt: new Date().toISOString(),
+        createdAt: now,
+        updatedAt: now,
       }
 
       commit({
@@ -56,7 +58,15 @@ export const useTaskStore = create((set, get) => {
 
       commit({
         tasks: get().tasks.map((item) =>
-          item.id === id ? { ...item, name: name || item.name, subjectId, estimate } : item,
+          item.id === id
+            ? {
+                ...item,
+                name: name || item.name,
+                subjectId,
+                estimate,
+                updatedAt: new Date().toISOString(),
+              }
+            : item,
         ),
       })
     },
@@ -74,7 +84,9 @@ export const useTaskStore = create((set, get) => {
       const done = !task.done
 
       commit({
-        tasks: get().tasks.map((item) => (item.id === id ? { ...item, done } : item)),
+        tasks: get().tasks.map((item) =>
+          item.id === id ? { ...item, done, updatedAt: new Date().toISOString() } : item,
+        ),
         activeTaskId: done && get().activeTaskId === id ? null : get().activeTaskId,
       })
     },
@@ -93,7 +105,13 @@ export const useTaskStore = create((set, get) => {
       if (!get().tasks.some((task) => task.id === id)) return
       commit({
         tasks: get().tasks.map((task) =>
-          task.id === id ? { ...task, completedPomodoros: task.completedPomodoros + 1 } : task,
+          task.id === id
+            ? {
+                ...task,
+                completedPomodoros: task.completedPomodoros + 1,
+                updatedAt: new Date().toISOString(),
+              }
+            : task,
         ),
       })
     },
@@ -116,5 +134,7 @@ export const useTaskStore = create((set, get) => {
       commit({ subjects: [...get().subjects, subject] })
       return subject
     },
+
+    reload: () => set(loadTaskState()),
   }
 })

@@ -6,6 +6,19 @@
   "nav": {
     "settings": "Mga setting"
   },
+  "account": {
+    "label": "Account",
+    "signIn": "Mag-sign in",
+    "title": "Account",
+    "subtitle": "Mag-sign in gamit ang Google para ma-sync ang mga task, session, at setting mo sa lahat ng device.",
+    "signedInAs": "Naka-sign in bilang {{email}}",
+    "syncNote": "Kusang nag-sa-sync ang data mo habang online.",
+    "syncError": "Hindi available ang sync ngayon. Naka-save ang mga pagbabago sa device na ito at susubukan muli.",
+    "signOut": "Mag-sign out",
+    "close": "Isara ang account",
+    "continueWithGoogle": "Magpatuloy gamit ang Google",
+    "signInError": "Hindi makapag-sign in. Pakisubukan muli."
+  },
   "modes": {
     "pomodoro": "Pomodoro",
     "shortBreak": "Maikling pahinga",

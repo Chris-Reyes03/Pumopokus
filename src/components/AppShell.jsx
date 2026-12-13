@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Outlet } from 'react-router'
+import { useCloudSync } from '../hooks/useCloudSync'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { useLanguage } from '../hooks/useLanguage'
 import { useResolvedTheme } from '../hooks/useTheme'
 import { useTimer } from '../hooks/useTimer'
+import { useAuthStore } from '../store/authStore'
 import { useSettingsStore } from '../store/settingsStore'
 import { useTimerStore } from '../store/timerStore'
 import Header from './Header'
@@ -18,10 +20,16 @@ export default function AppShell() {
   const lightDataMode = useSettingsStore((state) => state.lightDataMode)
   const resolvedTheme = useResolvedTheme(theme)
   const [settingsOpen, setSettingsOpen] = useState(false)
+  const initAuth = useAuthStore((state) => state.init)
 
   useTimer()
   useDocumentTitle()
   useLanguage()
+  useCloudSync()
+
+  useEffect(() => {
+    initAuth()
+  }, [initAuth])
 
   useEffect(() => {
     const root = document.documentElement

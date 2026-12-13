@@ -1,10 +1,20 @@
-import { beforeEach, describe, expect, it } from 'vitest'
-import { STORAGE_KEYS, loadSettings, readVersioned, writeVersioned } from './storage'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import {
+  STORAGE_KEYS,
+  loadSettings,
+  readVersioned,
+  setStorageNamespace,
+  writeVersioned,
+} from './storage'
 import { STORAGE_SCHEMA_VERSION } from './storage'
 
 describe('versioned storage', () => {
   beforeEach(() => {
     localStorage.clear()
+  })
+
+  afterEach(() => {
+    setStorageNamespace(null)
   })
 
   it('round-trips data with a schema version', () => {
@@ -47,5 +57,17 @@ describe('versioned storage', () => {
 
     localStorage.setItem(STORAGE_KEYS.settings, 'broken')
     expect(loadSettings().durations.pomodoro).toBe(25)
+  })
+
+  it('keeps guest and account keys separate', () => {
+    writeVersioned(STORAGE_KEYS.tasks, { marker: 'guest' })
+
+    setStorageNamespace('user-1')
+    writeVersioned(STORAGE_KEYS.tasks, { marker: 'account' })
+    expect(readVersioned(STORAGE_KEYS.tasks)).toEqual({ marker: 'account' })
+    expect(localStorage.getItem('pumopokus.user-1.tasks')).toBeTruthy()
+
+    setStorageNamespace(null)
+    expect(readVersioned(STORAGE_KEYS.tasks)).toEqual({ marker: 'guest' })
   })
 })

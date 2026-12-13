@@ -63,5 +63,6 @@ export const useSettingsStore = create((set, get) => {
       set(defaults)
       saveSettings(pickSettings(defaults))
     },
+    reload: () => set(loadSettings()),
   }
 })

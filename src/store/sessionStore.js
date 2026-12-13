@@ -15,4 +15,6 @@ export const useSessionStore = create((set, get) => ({
     saveSessions(sessions)
     return clean
   },
+
+  reload: () => set({ sessions: loadSessions() }),
 }))

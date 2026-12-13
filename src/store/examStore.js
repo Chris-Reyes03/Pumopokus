@@ -11,4 +11,5 @@ export const useExamStore = create((set) => ({
     set({ date })
     saveExam({ date })
   },
+  reload: () => set({ date: loadExam().date }),
 }))

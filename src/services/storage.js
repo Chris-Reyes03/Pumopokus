@@ -11,6 +11,23 @@ export const STORAGE_KEYS = {
   exam: 'pumopokus.exam',
 }
 
+const STORAGE_ROOT = 'pumopokus'
+let activeNamespace = null
+
+export function setStorageNamespace(uid) {
+  activeNamespace = uid ? String(uid) : null
+}
+
+export function getStorageNamespace() {
+  return activeNamespace
+}
+
+function scopedKey(key) {
+  if (!activeNamespace) return key
+  const suffix = key.startsWith(`${STORAGE_ROOT}.`) ? key.slice(STORAGE_ROOT.length + 1) : key
+  return `${STORAGE_ROOT}.${activeNamespace}.${suffix}`
+}
+
 function getStorage() {
   try {
     return globalThis.localStorage ?? null
@@ -24,7 +41,7 @@ export function readVersioned(key) {
   if (!storage) return null
 
   try {
-    const raw = storage.getItem(key)
+    const raw = storage.getItem(scopedKey(key))
     if (!raw) return null
     const envelope = JSON.parse(raw)
     if (!envelope || typeof envelope !== 'object') return null
@@ -41,7 +58,7 @@ export function writeVersioned(key, data) {
 
   try {
     storage.setItem(
-      key,
+      scopedKey(key),
       JSON.stringify({
         schemaVersion: STORAGE_SCHEMA_VERSION,
         data,
