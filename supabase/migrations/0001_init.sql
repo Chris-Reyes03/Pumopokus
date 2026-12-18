@@ -92,3 +92,9 @@ create policy "sessions_insert_own" on public.sessions for insert with check (au
 create policy "sessions_update_own" on public.sessions for update using (auth.uid() = user_id)
   with check (auth.uid() = user_id);
 create policy "sessions_delete_own" on public.sessions for delete using (auth.uid() = user_id);
+
+-- RLS filters rows; these grants let the signed-in role reach the tables at all.
+grant select, insert, update, delete on public.profiles to authenticated;
+grant select, insert, update, delete on public.subjects to authenticated;
+grant select, insert, update, delete on public.tasks to authenticated;
+grant select, insert, update, delete on public.sessions to authenticated;
