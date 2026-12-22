@@ -2,8 +2,9 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import AccountButton from './account/AccountButton'
 import LanguageToggle from './LanguageToggle'
+import Logo from './Logo'
 import ThemeToggle from './ThemeToggle'
-import { SlidersIcon, TomatoMark } from './icons'
+import { SlidersIcon } from './icons'
 
 export default function Header({ onOpenSettings }) {
   const { t } = useTranslation()
@@ -15,8 +16,8 @@ export default function Header({ onOpenSettings }) {
           to="/"
           className="flex items-center gap-2 rounded-lg text-on-page transition-opacity hover:opacity-90"
         >
-          <TomatoMark className="size-7" />
-          <span className="font-display text-lg font-bold lowercase tracking-tight sm:text-2xl">
+          <Logo className="size-7" lightSrc="/logo-cream.svg" />
+          <span className="text-lg font-bold lowercase tracking-tight sm:text-2xl">
             {t('app.wordmark')}
           </span>
         </Link>
@@ -30,7 +31,7 @@ export default function Header({ onOpenSettings }) {
             aria-label={t('nav.settings')}
             title={t('nav.settings')}
             aria-haspopup="dialog"
-            className="flex h-9 items-center gap-1.5 rounded-full bg-black/15 px-2.5 text-on-page transition-colors duration-150 hover:bg-black/25"
+            className="flex h-9 items-center gap-1.5 rounded-full bg-black/15 px-2.5 text-on-page transition-colors duration-150 hover:bg-black/25 dark:bg-white/10 dark:hover:bg-white/15"
           >
             <SlidersIcon className="size-4" />
             <span className="hidden text-xs font-semibold sm:inline">{t('nav.settings')}</span>

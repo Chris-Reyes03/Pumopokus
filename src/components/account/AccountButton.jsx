@@ -22,7 +22,7 @@ export default function AccountButton() {
         aria-label={label}
         title={label}
         aria-haspopup="dialog"
-        className="flex h-9 items-center gap-1.5 rounded-full bg-black/15 px-2.5 text-on-page transition-colors duration-150 hover:bg-black/25"
+        className="flex h-9 items-center gap-1.5 rounded-full bg-black/15 px-2.5 text-on-page transition-colors duration-150 hover:bg-black/25 dark:bg-white/10 dark:hover:bg-white/15"
       >
         <UserIcon className="size-4" />
         <span className="hidden text-xs font-semibold sm:inline">

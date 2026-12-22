@@ -159,7 +159,7 @@ export default function SettingsModal({ open, onClose }) {
       <div className="paper-scope flex max-h-[88svh] flex-col">
         <div className="flex items-start justify-between gap-4 border-b border-paper-line px-5 py-4 sm:px-6">
           <div>
-            <h2 id={titleId} className="font-display text-2xl font-bold tracking-tight">
+            <h2 id={titleId} className="text-2xl font-bold tracking-tight">
               {t('settings.title')}
             </h2>
             <p id={descriptionId} className="mt-1 text-sm text-on-paper-muted">

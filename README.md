@@ -186,11 +186,12 @@ src/
   constants/         modes, subjects, ambience, app config
   i18n/              i18n setup, en.json, fil.json
   styles/            Tailwind entry + all theme tokens
-  assets/fonts/      self-hosted Bricolage Grotesque (latin subset)
+  assets/fonts/      self-hosted Inter and Nunito (latin subset)
 public/
   manifest.webmanifest  PWA metadata and icon entries
   sw.js                 offline app-shell cache + notification click handler
-  pwa-*.png, maskable-icon-*.png, apple-touch-icon-*.png, favicon.ico
+  logo.svg, logo-white.svg
+  pwa-*.png, maskable-icon-*.png, apple-touch-icon-*.png, favicon.ico, favicon.svg
 supabase/
   migrations/0001_init.sql  normalized tables + RLS for Phase 7
 ```
@@ -202,9 +203,9 @@ Mode and theme values are exposed as CSS variables (`--page`, `--surface`, `--co
 `--accent`-style roles) selected by `[data-mode]` and `[data-theme]` on `<html>`. Pro themes
 can later override the same variables without touching components.
 
-Typography uses a latin subset of Bricolage Grotesque, self-hosted in `src/assets/fonts` under
-the SIL Open Font License (license text included there). System fonts are the fallback, so no
-request to a font CDN is made.
+Typography uses a latin subset of Inter for interface text and Nunito for the timer, self-hosted
+in `src/assets/fonts` under the SIL Open Font License (license texts included there). System
+fonts are the fallback, so no request to a font CDN is made.
 
 ## Manual test checklist (Phases 1–6)
 

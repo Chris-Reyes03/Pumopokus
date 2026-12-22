@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { TomatoMark } from '../icons'
+import Logo from '../Logo'
 
 const linkClassName =
   'rounded-md text-sm font-medium text-on-paper-muted transition-colors hover:text-on-paper'
@@ -17,9 +17,9 @@ export default function SiteFooter({ onOpenSettings }) {
       <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
           <div className="flex items-start gap-2.5">
-            <TomatoMark className="mt-0.5 size-7 shrink-0 text-tomato" />
+            <Logo className="mt-0.5 size-7 shrink-0" />
             <div>
-              <p className="font-display text-lg font-bold lowercase tracking-tight">
+              <p className="text-lg font-bold lowercase tracking-tight">
                 {t('app.wordmark')}
               </p>
               <p className="mt-0.5 text-xs text-on-paper-muted">{t('landing.footer.tagline')}</p>

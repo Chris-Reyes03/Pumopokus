@@ -15,7 +15,7 @@ export default function LanguageToggle() {
     <div
       role="group"
       aria-label={t('language.label')}
-      className="flex items-center rounded-full bg-black/15 p-0.5"
+      className="flex items-center rounded-full bg-black/15 p-0.5 dark:bg-white/10"
     >
       {['en', 'fil'].map((value) => {
         const active = value === language
@@ -27,7 +27,9 @@ export default function LanguageToggle() {
             aria-pressed={active}
             title={t(LABEL_KEYS[value])}
             className={`rounded-full px-2 py-1.5 text-[11px] font-bold tracking-wide transition-colors duration-150 sm:px-2.5 ${
-              active ? 'bg-black/30 text-on-page' : 'text-on-page-muted hover:text-on-page'
+              active
+                ? 'bg-black/30 text-on-page dark:bg-white/15'
+                : 'text-on-page-muted hover:text-on-page'
             }`}
           >
             {t(`language.short.${value}`)}

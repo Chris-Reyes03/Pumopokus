@@ -13,17 +13,17 @@ export default function Segmented({
       role="group"
       aria-label={ariaLabel}
       className={`flex gap-1 p-1 ${
-        isPaper ? 'bg-on-paper/10' : 'bg-black/15'
+        isPaper ? 'bg-on-paper/10' : 'bg-black/15 dark:bg-white/10'
       } rounded-control ${className}`}
     >
       {options.map((option) => {
         const active = option.value === value
         const activeClasses = isPaper
           ? 'bg-tomato text-paper shadow-sm'
-          : 'bg-black/25 text-on-page shadow-sm'
+          : 'bg-black/25 text-on-page shadow-sm dark:bg-white/15'
         const inactiveClasses = isPaper
           ? 'text-on-paper-muted hover:bg-on-paper/5 hover:text-on-paper'
-          : 'text-on-page-muted hover:bg-black/10 hover:text-on-page'
+          : 'text-on-page-muted hover:bg-black/10 hover:text-on-page dark:hover:bg-white/5'
 
         return (
           <button

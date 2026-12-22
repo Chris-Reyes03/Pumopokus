@@ -62,7 +62,7 @@ export default function ExamCountdown() {
       </div>
       <p
         aria-live="polite"
-        className={`mt-3 font-display text-2xl font-bold tracking-tight ${accent}`}
+        className={`mt-3 text-2xl font-bold tracking-tight ${accent}`}
       >
         {message}
       </p>

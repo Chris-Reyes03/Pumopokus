@@ -34,7 +34,7 @@ export default function DurationField({ mode, label, value, onChange }) {
               if (event.target.value === '') return
               onChange(Number(event.target.value))
             }}
-            className="w-11 appearance-none rounded-lg bg-on-paper/5 py-1.5 text-center font-display text-lg font-semibold text-on-paper [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+            className="w-11 appearance-none rounded-lg bg-on-paper/5 py-1.5 text-center text-lg font-semibold text-on-paper [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
           />
           <span className="text-xs text-on-paper-muted">{t('common.minutesShort')}</span>
         </div>

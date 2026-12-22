@@ -20,7 +20,7 @@ export default function TaskList() {
       <div className="rounded-card border border-paper-line bg-paper-raised p-4 shadow-card sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div>
-            <h2 className="font-display text-2xl font-bold tracking-tight">{t('tasks.title')}</h2>
+            <h2 className="text-2xl font-bold tracking-tight">{t('tasks.title')}</h2>
             <p className="mt-1 text-sm text-on-paper-muted">{t('tasks.subtitle')}</p>
           </div>
           {activeTask ? (

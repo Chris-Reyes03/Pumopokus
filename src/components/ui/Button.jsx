@@ -1,7 +1,7 @@
 const VARIANTS = {
   primary:
     'bg-control text-on-control shadow-sm hover:brightness-105 active:scale-[0.98] disabled:active:scale-100',
-  ghost: 'bg-black/15 text-on-page hover:bg-black/25',
+  ghost: 'bg-black/15 text-on-page hover:bg-black/25 dark:bg-white/10 dark:hover:bg-white/15',
   outline: 'border border-on-page/30 text-on-page hover:bg-white/10',
   paperGhost: 'bg-on-paper/10 text-on-paper hover:bg-on-paper/15',
   paperOutline: 'border border-on-paper/25 text-on-paper hover:bg-on-paper/5',

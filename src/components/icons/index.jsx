@@ -1,22 +1,3 @@
-export function TomatoMark({ className = 'size-6' }) {
-  return (
-    <svg viewBox="0 0 32 32" fill="none" aria-hidden="true" className={className}>
-      <path
-        d="M16 10.4c6.2 0 11 4.3 11 10.2C27 27 22.4 31 16 31S5 27 5 20.6c0-5.9 4.8-10.2 11-10.2Z"
-        fill="currentColor"
-      />
-      <path d="M16 11c-2-3.1-5-4.6-8.5-4.4.6 3.1 2.7 5.2 5.9 6.2" fill="var(--leaf, #397451)" />
-      <path d="M16 11c2-3.1 5-4.6 8.5-4.4-.6 3.1-2.7 5.2-5.9 6.2" fill="var(--leaf, #397451)" />
-      <path
-        d="M14.9 8.7c-.3-2.2.4-4 2-5.4 1.3 1.5 1.8 3.3 1.3 5.3"
-        stroke="var(--leaf, #397451)"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-    </svg>
-  )
-}
-
 export function CalyxMark({ className = 'size-8' }) {
   return (
     <svg viewBox="0 0 40 20" fill="none" aria-hidden="true" className={className}>

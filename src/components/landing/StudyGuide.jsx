@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 function SectionHeading({ title, description }) {
   return (
     <div>
-      <h2 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">{title}</h2>
+      <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">{title}</h2>
       <span aria-hidden="true" className="mt-3 block h-1 w-10 rounded-full bg-tomato" />
       {description ? (
         <p className="mt-4 max-w-prose text-sm leading-6 text-on-paper-muted sm:text-base">
@@ -28,7 +28,7 @@ export default function StudyGuide() {
         <p className="text-xs font-bold uppercase tracking-[0.18em] text-tomato">
           {t('landing.eyebrow')}
         </p>
-        <h2 className="mt-3 max-w-2xl font-display text-3xl font-bold tracking-tight sm:text-5xl">
+        <h2 className="mt-3 max-w-2xl text-3xl font-bold tracking-tight sm:text-5xl">
           {t('landing.intro.title')}
         </h2>
         <p className="mt-4 max-w-2xl text-base leading-7 sm:text-lg sm:leading-8">
@@ -72,7 +72,7 @@ export default function StudyGuide() {
         <ol className="mt-7 space-y-5">
           {steps.map((step, index) => (
             <li key={step.title} className="flex gap-4">
-              <span className="grid size-8 shrink-0 place-items-center rounded-full bg-tomato-soft font-display text-sm font-bold text-tomato">
+              <span className="grid size-8 shrink-0 place-items-center rounded-full bg-tomato-soft text-sm font-bold text-tomato">
                 {index + 1}
               </span>
               <div>
@@ -118,7 +118,7 @@ export default function StudyGuide() {
               key={group.title}
               className="rounded-2xl border border-paper-line bg-paper-raised p-4 sm:p-5"
             >
-              <h3 className="font-display text-base font-semibold">{group.title}</h3>
+              <h3 className="text-base font-semibold">{group.title}</h3>
               <ul className="mt-3 space-y-2">
                 {group.items.map((item) => (
                   <li key={item} className="flex gap-2.5 text-sm leading-6 text-on-paper-muted">

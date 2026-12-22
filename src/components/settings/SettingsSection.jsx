@@ -8,7 +8,7 @@ export default function SettingsSection({ title, description, icon, children }) 
           </span>
         ) : null}
         <div className="min-w-0">
-          <h3 className="font-display text-base font-semibold">{title}</h3>
+          <h3 className="text-base font-semibold">{title}</h3>
           {description ? (
             <p className="mt-1 text-xs leading-5 text-on-paper-muted sm:text-sm">{description}</p>
           ) : null}

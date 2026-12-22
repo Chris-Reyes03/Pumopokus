@@ -54,7 +54,7 @@ export default function Timer() {
         <div
           role="timer"
           aria-label={t('timer.remainingLabel', { mode: modeLabel, time })}
-          className="font-display text-[min(21vw,10svh,4.9rem)] font-semibold leading-none tracking-tight tabular-nums"
+          className="font-timer text-[min(21vw,10svh,4.9rem)] font-semibold leading-none tracking-tight tabular-nums"
         >
           {time}
         </div>

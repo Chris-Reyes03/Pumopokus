@@ -51,7 +51,7 @@ export default function AmbientMixer() {
       <div className="rounded-card border border-paper-line bg-paper-raised p-4 shadow-card sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h2 className="font-display text-2xl font-bold tracking-tight">{t('ambient.title')}</h2>
+            <h2 className="text-2xl font-bold tracking-tight">{t('ambient.title')}</h2>
             <p className="mt-1 max-w-prose text-sm text-on-paper-muted">{t('ambient.subtitle')}</p>
           </div>
           <Button

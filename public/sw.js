@@ -1,10 +1,13 @@
 // shortcut: bump CACHE_NAME on releases to retire stale shells; add build-time precaching if this grows.
-const CACHE_NAME = 'pumopokus-v2'
+const CACHE_NAME = 'pumopokus-v4'
 const SHELL = [
   '/',
   '/index.html',
   '/manifest.webmanifest',
   '/favicon.svg',
+  '/logo.svg',
+  '/logo-cream.svg',
+  '/logo-white.svg',
   '/pwa-192x192.png',
   '/pwa-512x512.png',
   '/maskable-icon-512x512.png',

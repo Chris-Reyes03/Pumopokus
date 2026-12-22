@@ -61,7 +61,7 @@ export default function AccountModal({ onClose }) {
       <div className="paper-scope">
         <div className="flex items-start justify-between gap-4 border-b border-paper-line px-5 py-4">
           <div>
-            <h2 id={titleId} className="font-display text-2xl font-bold tracking-tight">
+            <h2 id={titleId} className="text-2xl font-bold tracking-tight">
               {t('account.title')}
             </h2>
             <p id={descriptionId} className="mt-1 text-sm text-on-paper-muted">
