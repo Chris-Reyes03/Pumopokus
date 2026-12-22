@@ -105,14 +105,15 @@ No visible “Round 1 of 4” counter is shown, so a session never feels mandato
 
 ## Phase 5 features
 
-- “Study sounds” panel below Tasks with rain, ocean waves, and brown noise, each with its own
-  volume slider and a shared play/pause control
+- Study-sounds mixer with rain, ocean waves, and brown noise, each with its own volume slider and a
+  shared play/pause control; the `AmbientMixer` component is kept but is not currently shown on
+  the main page
 - Sounds are synthesized in the browser with the Web Audio API, so no audio files are downloaded,
   no samples need licensing, and the feature works offline
 - The mix (per-sound volumes) is saved locally; playback always starts paused, and the browser
   unlocks audio on the first press
-- Light data mode in Settings turns study sounds off and reduces decorative motion to save data
-  and battery on low-end devices
+- Light data mode in Settings stops any playing study sounds and reduces decorative motion to save
+  data and battery on low-end devices
 - All study-sounds and light-data copy is bilingual
 
 ## Phase 6 features
@@ -134,8 +135,9 @@ No visible “Round 1 of 4” counter is shown, so a session never feels mandato
 
 ## Phase 7 features
 
-- Optional Google sign-in from the header; without Supabase env vars the account button and all
-  network calls are skipped
+- Optional email/password and Google sign-in from the header, a dedicated `/account` page for
+  profile and sync details, and password reset through `/reset-password`; without Supabase env
+  vars the account button, routes, and all network calls are skipped
 - Guest data stays untouched. On the first sign-in, guest data is uploaded only when the cloud
   account is empty; otherwise the cloud data is loaded and the guest data is restored on sign-out
 - Account-scoped local cache (`pumopokus.<uid>.*`) keeps one account’s data from leaking into
@@ -147,16 +149,20 @@ No visible “Round 1 of 4” counter is shown, so a session never feels mandato
 
 ### Phase 7 setup
 
-1. Create a Supabase project and enable the Google provider under Authentication → Providers.
-   Add the Google OAuth client ID and secret there (never in a `VITE_*` variable).
-2. Add the Supabase callback `https://<project-ref>.supabase.co/auth/v1/callback` as an
+1. Create a Supabase project and enable the Email provider under Authentication → Providers.
+   Supabase sends confirmation and password-reset emails; enable email confirmation there if you
+   want new users to verify before signing in.
+2. To offer Google sign-in, enable the Google provider under Authentication → Providers and add
+   the Google OAuth client ID and secret there (never in a `VITE_*` variable).
+3. Add the Supabase callback `https://<project-ref>.supabase.co/auth/v1/callback` as an
    authorized redirect URI in Google Cloud, with `http://localhost:5173` and your production
    origin as authorized JavaScript origins.
-3. In Supabase → Authentication → URL Configuration, set the Site URL to your production URL and
-   allow `http://localhost:5173/**` and `https://<your-domain>/**`.
-4. Run `supabase/migrations/0001_init.sql` in the Supabase SQL Editor. It creates the normalized
+4. In Supabase → Authentication → URL Configuration, set the Site URL to your production URL and
+   allow `http://localhost:5173/**` and `https://<your-domain>/**`. These wildcard patterns cover
+   the `/reset-password` redirect used by password-reset emails.
+5. Run `supabase/migrations/0001_init.sql` in the Supabase SQL Editor. It creates the normalized
    tables and row-level security policies.
-5. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` locally (`.env`) and in Vercel for
+6. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` locally (`.env`) and in Vercel for
    Production and Preview.
 
 ## Project structure
@@ -166,11 +172,11 @@ src/
   components/        AppShell, Header, Timer, ModeTabs, TimerControls, RewardModal,
                      AmbientMixer, StatsPanel, ReportsPanel, Heatmap, StreakBadge,
                      ThemeToggle, LanguageToggle, ui/, settings/ (floating dialog),
-                     account/ (sign-in dialog), icons/
+                     account/ (auth dialog and form), icons/
   components/reports/ ExamCountdown, WeeklyChart, SubjectBreakdown, SessionHistory
   components/tasks/  TaskList, TaskForm, TaskItem, SubjectSelect
   components/landing/ StudyGuide and SiteFooter (below-the-fold content)
-  pages/             Home
+  pages/             Home, Account, ResetPassword
   store/             timerStore, taskStore, sessionStore, rewardStore, settingsStore,
                      examStore, authStore
   services/          storage (versioned localStorage), supabase (optional client),
@@ -230,11 +236,12 @@ fonts are the fallback, so no request to a font CDN is made.
     transitions stop.
 11. Open Settings: the dialog floats centered, scrolls internally, locks page scroll, and closes
     with Escape, the X button, or a backdrop click.
-12. Confirm the timer card, mode tabs, controls, and guide link fit in one viewport with no page
-    scroll at 1366×768, 1280×720, 1024×768, 375×667, 375×812, and 320×568.
+12. Confirm the timer card, mode tabs, controls, and compact Tasks section have no horizontal
+    overflow at 1366×768, 1280×720, 1024×768, 375×667, 375×812, and 320×568, and that the empty
+    Tasks section stays compact directly under the timer on phone sizes.
 13. Corrupt or delete localStorage values and reload: the app falls back to defaults.
-14. Add a task with a subject and estimate. It becomes the active task, shows “Focusing: …”, and
-    survives a reload.
+14. Add a task with a subject and estimate from the dashed “Add Task” button. It becomes the
+    active task, shows the Focusing badge in its row, and survives a reload.
 15. With an active task selected, complete a 1-minute focus session. The reward modal appears
     with a Filipino quote, its English translation, and the language label; the task’s
     completed count increases by one.
@@ -261,13 +268,14 @@ fonts are the fallback, so no request to a font CDN is made.
 26. Set an exam date in the past: the panel says the date has passed (no negative countdown).
 27. Switch to Filipino: the report headings, weekday labels, dates, and countdown copy are
     translated.
-28. Open the Study sounds panel and press Play: rain starts. Move the rain, ocean, and brown
-    sliders and confirm the mix changes smoothly; pause stops the sound.
-29. Set all three ambient sliders to 0: the Play button disables and any playing sound stops.
-30. Reload after mixing: the slider levels persist, but playback starts paused.
-31. Enable Light data mode in Settings: any playing sound stops, the Study sounds controls
-    disable, and decorative transitions are reduced.
-32. Switch to Filipino: the Study sounds panel and light data mode copy are translated.
+28. Confirm the compact Tasks section sits directly under the timer with the study-guide link and
+    Study sounds section gone. Click Add Task to expand the task form and Close to collapse it.
+29. Add a few tasks, complete one, open the three-dot menu, and use Clear completed: only done tasks
+    disappear and the active task stays selected.
+30. Open the three-dot menu before completing anything: Clear completed is disabled.
+31. Enable Light data mode in Settings: decorative transitions are reduced.
+32. Switch to Filipino: the compact task section, clear-completed menu, and light data mode copy
+    are translated.
 33. Enable round-end notifications in Settings and allow the browser prompt. Start a 1-minute
     focus, switch tabs, and confirm a system notification appears when the round ends.
 34. Keep the tab visible when a round ends: the chime and reward modal appear, and no system
@@ -286,9 +294,10 @@ fonts are the fallback, so no request to a font CDN is made.
 
 ## Fix after Phase 6
 
-- Study-sound playback is covered only by the no-support fallback test. Verify it in a real
-  browser with manual checklist items 28–32 and add mocked Web Audio tests for start/stop,
-  volume changes, and the fade-out. This is a follow-up, not a Phase 6 blocker.
+- Study-sound playback is covered only by the no-support fallback test. The mixer is no longer
+  rendered on the main page; if it returns, verify it in a real browser and add mocked Web Audio
+  tests for start/stop, volume changes, and the fade-out. This is a follow-up, not a Phase 6
+  blocker.
 
 ## Data and storage
 

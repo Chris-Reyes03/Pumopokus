@@ -84,4 +84,18 @@ describe('taskStore', () => {
     expect(useTaskStore.getState().tasks).toEqual([])
     expect(useTaskStore.getState().activeTaskId).toBeNull()
   })
+
+  it('clears completed tasks but keeps open tasks and the active task', () => {
+    const open = useTaskStore.getState().addTask({ name: 'Open', subjectId: 'math', estimate: 1 })
+    const done = useTaskStore.getState().addTask({ name: 'Done', subjectId: 'math', estimate: 1 })
+    useTaskStore.getState().toggleDone(done.id)
+
+    useTaskStore.getState().clearCompleted()
+
+    expect(useTaskStore.getState().tasks.map((task) => task.id)).toEqual([open.id])
+    expect(useTaskStore.getState().activeTaskId).toBe(open.id)
+
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.tasks))
+    expect(saved.data.tasks).toHaveLength(1)
+  })
 })

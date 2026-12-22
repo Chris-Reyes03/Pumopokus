@@ -78,6 +78,18 @@ export const useTaskStore = create((set, get) => {
       })
     },
 
+    clearCompleted: () => {
+      const tasks = get().tasks.filter((task) => !task.done)
+      if (tasks.length === get().tasks.length) return
+
+      commit({
+        tasks,
+        activeTaskId: tasks.some((task) => task.id === get().activeTaskId)
+          ? get().activeTaskId
+          : null,
+      })
+    },
+
     toggleDone: (id) => {
       const task = get().tasks.find((item) => item.id === id)
       if (!task) return

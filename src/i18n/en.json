@@ -9,15 +9,101 @@
   "account": {
     "label": "Account",
     "signIn": "Sign in",
-    "title": "Account",
-    "subtitle": "Sign in with Google to sync your tasks, sessions, and settings across devices.",
-    "signedInAs": "Signed in as {{email}}",
-    "syncNote": "Your data syncs automatically while you are online.",
-    "syncError": "Sync is unavailable right now. Changes are saved on this device and will retry.",
-    "signOut": "Sign out",
     "close": "Close account",
+    "backToSignIn": "Back to sign in",
+    "backToTimer": "Back to timer",
+    "loading": "Loading your account…",
+    "signedInAs": "Signed in as {{email}}",
+    "forms": {
+      "signIn": {
+        "title": "Welcome back",
+        "subtitle": "Sign in to sync your tasks, sessions, and settings across devices.",
+        "action": "Sign in",
+        "pending": "Signing in…"
+      },
+      "signUp": {
+        "title": "Create your account",
+        "subtitle": "Keep your focus data in sync across all your devices.",
+        "action": "Create account",
+        "pending": "Creating account…"
+      },
+      "forgot": {
+        "link": "Forgot password?",
+        "title": "Reset your password",
+        "subtitle": "Enter your email and we will send you a reset link.",
+        "action": "Send reset link",
+        "pending": "Sending link…"
+      },
+      "checkEmail": {
+        "title": "Check your email",
+        "body": "We sent a confirmation link to {{email}}. Confirm it, then sign in."
+      },
+      "resetSent": {
+        "title": "Check your email",
+        "body": "If an account exists for {{email}}, we sent a password reset link."
+      }
+    },
+    "fields": {
+      "email": "Email",
+      "emailPlaceholder": "you@example.com",
+      "password": "Password",
+      "passwordPlaceholder": "At least 6 characters"
+    },
+    "divider": "or",
     "continueWithGoogle": "Continue with Google",
-    "signInError": "Could not sign in. Please try again."
+    "switch": {
+      "newHere": "New here?",
+      "createAccount": "Create an account",
+      "haveAccount": "Already have an account?",
+      "signIn": "Sign in"
+    },
+    "profile": {
+      "title": "Your account",
+      "subtitle": "The profile details shared by your sign-in provider.",
+      "defaultName": "Pumopokus user",
+      "name": "Name",
+      "email": "Email",
+      "provider": "Sign-in method",
+      "providerGoogle": "Google",
+      "providerEmail": "Email and password"
+    },
+    "sync": {
+      "title": "Cloud sync",
+      "note": "Your data syncs automatically while you are online.",
+      "syncing": "Syncing your data…",
+      "error": "Sync is unavailable right now. Changes are saved on this device and will retry."
+    },
+    "signOut": "Sign out",
+    "signOutPending": "Signing out…",
+    "resetPassword": {
+      "title": "Choose a new password",
+      "subtitle": "Enter a new password for your account.",
+      "password": "New password",
+      "passwordPlaceholder": "At least 6 characters",
+      "action": "Update password",
+      "pending": "Updating password…",
+      "successTitle": "Password updated",
+      "successBody": "You can now use your new password to sign in.",
+      "goToAccount": "Go to your account",
+      "invalidTitle": "This reset link is invalid or expired",
+      "invalidBody": "Request a new reset link from the sign-in form.",
+      "requestNew": "Back to sign in"
+    },
+    "errors": {
+      "generic": "Something went wrong. Please try again.",
+      "signInFailed": "Could not sign in. Please try again.",
+      "signUpFailed": "Could not create your account. Please try again.",
+      "googleFailed": "Could not continue with Google. Please try again.",
+      "resetFailed": "Could not send the reset link. Please try again.",
+      "updatePasswordFailed": "Could not update your password. Please try again.",
+      "invalidCredentials": "Incorrect email or password.",
+      "emailNotConfirmed": "Confirm your email first. Check your inbox for the confirmation link.",
+      "emailInUse": "An account with this email already exists. Try signing in instead.",
+      "weakPassword": "Use a password with at least 6 characters.",
+      "rateLimited": "Too many attempts. Please wait a moment and try again.",
+      "samePassword": "Choose a password that is different from your current one.",
+      "linkExpired": "This link is invalid or has expired. Please request a new one."
+    }
   },
   "modes": {
     "pomodoro": "Pomodoro",
@@ -134,7 +220,11 @@
   },
   "tasks": {
     "title": "Tasks",
-    "subtitle": "Pick one task to focus on. Each completed focus session is saved with its subject.",
+    "addTask": "Add Task",
+    "menuLabel": "Task options",
+    "clearCompleted": "Clear completed",
+    "clearCompletedConfirm": "Remove all completed tasks? Completed sessions stay in your history.",
+    "closeForm": "Close",
     "nameLabel": "Task name",
     "namePlaceholder": "What are you working on?",
     "subject": "Subject",
@@ -147,9 +237,7 @@
     "subjectColor": "Subject color",
     "addSubject": "Add subject",
     "noSubject": "No subject",
-    "empty": "No tasks yet. Add one and the timer will keep count for you.",
     "active": "Focusing",
-    "focusingOn": "Focusing: {{name}}",
     "progress": "{{done}} of {{estimate}} pomodoros",
     "markDone": "Mark task done",
     "markNotDone": "Mark task not done",
@@ -238,7 +326,6 @@
   },
   "landing": {
     "pageTitle": "PUMOPOKUS — a Pomodoro timer for Filipino students",
-    "guideLink": "Read the study guide",
     "eyebrow": "Made for Filipino students",
     "intro": {
       "title": "A Pomodoro timer for focused study",

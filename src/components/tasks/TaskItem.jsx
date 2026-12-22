@@ -7,7 +7,7 @@ import Button from '../ui/Button'
 import SubjectSelect from './SubjectSelect'
 
 const iconButton =
-  'grid size-8 shrink-0 place-items-center rounded-md text-on-paper-muted transition-colors hover:bg-on-paper/10 hover:text-on-paper'
+  'grid size-8 shrink-0 place-items-center rounded-md text-on-page-muted transition-colors hover:bg-black/10 hover:text-on-page dark:hover:bg-white/10'
 
 export default function TaskItem({ task }) {
   const { t } = useTranslation()
@@ -50,8 +50,10 @@ export default function TaskItem({ task }) {
 
   return (
     <li
-      className={`rounded-control border p-3 transition-colors ${
-        active ? 'border-tomato bg-tomato-soft/50' : 'border-paper-line bg-paper'
+      className={`rounded-control border p-2.5 transition-colors ${
+        active
+          ? 'border-on-page/35 bg-black/15 dark:bg-white/10'
+          : 'border-on-page/15 bg-black/10 dark:bg-white/5'
       }`}
     >
       {editing ? (
@@ -71,7 +73,7 @@ export default function TaskItem({ task }) {
               label={t('tasks.subject')}
               className="h-10 min-w-28 flex-1"
             />
-            <label className="flex items-center gap-1.5 text-xs font-medium text-on-paper-muted">
+            <label className="flex items-center gap-1.5 text-xs font-medium text-on-page-muted">
               {t('tasks.estimate')}
               <input
                 type="number"
@@ -83,15 +85,10 @@ export default function TaskItem({ task }) {
               />
             </label>
             <div className="ml-auto flex gap-2">
-              <Button
-                type="button"
-                variant="paperGhost"
-                size="sm"
-                onClick={() => setEditing(false)}
-              >
+              <Button type="button" variant="outline" size="sm" onClick={() => setEditing(false)}>
                 {t('tasks.cancel')}
               </Button>
-              <Button type="submit" variant="accent" size="sm" disabled={!draftName.trim()}>
+              <Button type="submit" variant="primary" size="sm" disabled={!draftName.trim()}>
                 {t('tasks.save')}
               </Button>
             </div>
@@ -104,7 +101,7 @@ export default function TaskItem({ task }) {
             checked={task.done}
             onChange={() => toggleDone(task.id)}
             aria-label={t(task.done ? 'tasks.markNotDone' : 'tasks.markDone')}
-            className="mt-1 size-4 shrink-0 accent-tomato"
+            className="mt-1 size-4 shrink-0 accent-control"
           />
 
           <button
@@ -122,14 +119,14 @@ export default function TaskItem({ task }) {
                 />
               ) : null}
               <span
-                className={`truncate text-sm font-semibold ${
+                className={`truncate text-sm font-semibold text-on-page ${
                   task.done ? 'line-through opacity-60' : ''
                 }`}
               >
                 {task.name}
               </span>
             </span>
-            <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-on-paper-muted">
+            <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-on-page-muted">
               {subject ? <span>{subjectLabel}</span> : null}
               <span
                 aria-label={t('tasks.progress', {
@@ -141,7 +138,9 @@ export default function TaskItem({ task }) {
                 {task.completedPomodoros} / {task.estimate}
               </span>
               {active ? (
-                <span className="font-semibold text-tomato">{t('tasks.active')}</span>
+                <span className="rounded-full bg-control px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-on-control">
+                  {t('tasks.active')}
+                </span>
               ) : null}
             </span>
           </button>

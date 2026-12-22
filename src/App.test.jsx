@@ -39,12 +39,11 @@ describe('app smoke test', () => {
     await renderApp()
     expect(container.textContent).toContain('25:00')
     expect(container.textContent).toContain('Pomodoro')
-    expect(container.textContent).toContain('Read the study guide')
     expect(container.textContent).toContain('Tasks')
-    expect(container.textContent).toContain('No tasks yet')
+    expect(container.textContent).toContain('Add Task')
+    expect(container.textContent).not.toContain('Read the study guide')
+    expect(container.textContent).not.toContain('Study sounds')
     expect(container.textContent).toContain('Start a streak today')
-    expect(container.textContent).toContain('Study sounds')
-    expect(container.textContent).toContain('Rain')
     expect(container.textContent).toContain('Your focus')
     expect(container.textContent).toContain('Reports')
     expect(container.textContent).toContain('Exam countdown')
@@ -54,6 +53,19 @@ describe('app smoke test', () => {
     expect(container.textContent).toContain('Basic features')
     expect(container.textContent).toContain('Coming soon')
     expect(container.textContent).not.toContain('Round 1 of 4')
+  })
+
+  it('opens the compact add-task form', async () => {
+    await renderApp()
+    const addButton = [...container.querySelectorAll('button')].find(
+      (button) => button.textContent.trim() === 'Add Task',
+    )
+    expect(addButton).toBeTruthy()
+
+    await act(async () => addButton.click())
+
+    expect(container.querySelector('#task-name')).toBeTruthy()
+    expect(container.textContent).toContain('New subject')
   })
 
   it('saves and clears an exam date', async () => {
@@ -121,4 +133,17 @@ describe('app smoke test', () => {
     expect(container.textContent).toContain('25:00')
     expect(container.querySelector('dialog').open).toBe(false)
   })
+
+  it.each(['/account', '/reset-password'])(
+    'redirects %s to the timer when cloud accounts are disabled',
+    async (path) => {
+      await renderApp(path)
+      await act(async () => {
+        await Promise.resolve()
+      })
+
+      expect(window.location.pathname).toBe('/')
+      expect(container.textContent).toContain('25:00')
+    },
+  )
 })

@@ -9,15 +9,101 @@
   "account": {
     "label": "Account",
     "signIn": "Mag-sign in",
-    "title": "Account",
-    "subtitle": "Mag-sign in gamit ang Google para ma-sync ang mga task, session, at setting mo sa lahat ng device.",
-    "signedInAs": "Naka-sign in bilang {{email}}",
-    "syncNote": "Kusang nag-sa-sync ang data mo habang online.",
-    "syncError": "Hindi available ang sync ngayon. Naka-save ang mga pagbabago sa device na ito at susubukan muli.",
-    "signOut": "Mag-sign out",
     "close": "Isara ang account",
+    "backToSignIn": "Bumalik sa sign in",
+    "backToTimer": "Bumalik sa timer",
+    "loading": "Nilo-load ang account mo…",
+    "signedInAs": "Naka-sign in bilang {{email}}",
+    "forms": {
+      "signIn": {
+        "title": "Maligayang pagbabalik",
+        "subtitle": "Mag-sign in para ma-sync ang mga task, session, at setting mo sa lahat ng device.",
+        "action": "Mag-sign in",
+        "pending": "Nag-sign in…"
+      },
+      "signUp": {
+        "title": "Gumawa ng account",
+        "subtitle": "Panatilihing naka-sync ang focus data mo sa lahat ng device.",
+        "action": "Gumawa ng account",
+        "pending": "Ginagawa ang account…"
+      },
+      "forgot": {
+        "link": "Nakalimutan ang password?",
+        "title": "I-reset ang password",
+        "subtitle": "Ilagay ang email mo at padadalhan ka namin ng reset link.",
+        "action": "Ipadala ang reset link",
+        "pending": "Ipinapadala ang link…"
+      },
+      "checkEmail": {
+        "title": "Tingnan ang email mo",
+        "body": "Nagpadala kami ng confirmation link sa {{email}}. Kumpirmahin ito, pagkatapos ay mag-sign in."
+      },
+      "resetSent": {
+        "title": "Tingnan ang email mo",
+        "body": "Kung may account para sa {{email}}, nagpadala kami ng password reset link."
+      }
+    },
+    "fields": {
+      "email": "Email",
+      "emailPlaceholder": "ikaw@halimbawa.com",
+      "password": "Password",
+      "passwordPlaceholder": "Hindi bababa sa 6 na character"
+    },
+    "divider": "o",
     "continueWithGoogle": "Magpatuloy gamit ang Google",
-    "signInError": "Hindi makapag-sign in. Pakisubukan muli."
+    "switch": {
+      "newHere": "Bago ka ba?",
+      "createAccount": "Gumawa ng account",
+      "haveAccount": "May account ka na?",
+      "signIn": "Mag-sign in"
+    },
+    "profile": {
+      "title": "Ang account mo",
+      "subtitle": "Ang mga detalye ng profile na ibinahagi ng sign-in provider mo.",
+      "defaultName": "Pumopokus user",
+      "name": "Pangalan",
+      "email": "Email",
+      "provider": "Paraan ng sign in",
+      "providerGoogle": "Google",
+      "providerEmail": "Email at password"
+    },
+    "sync": {
+      "title": "Cloud sync",
+      "note": "Kusang nag-sa-sync ang data mo habang online.",
+      "syncing": "Sini-sync ang data mo…",
+      "error": "Hindi available ang sync ngayon. Naka-save ang mga pagbabago sa device na ito at susubukan muli."
+    },
+    "signOut": "Mag-sign out",
+    "signOutPending": "Nagsa-sign out…",
+    "resetPassword": {
+      "title": "Pumili ng bagong password",
+      "subtitle": "Ilagay ang bagong password para sa account mo.",
+      "password": "Bagong password",
+      "passwordPlaceholder": "Hindi bababa sa 6 na character",
+      "action": "I-update ang password",
+      "pending": "Ina-update ang password…",
+      "successTitle": "Na-update ang password",
+      "successBody": "Magagamit mo na ang bagong password para mag-sign in.",
+      "goToAccount": "Pumunta sa account mo",
+      "invalidTitle": "Invalid o expired ang reset link na ito",
+      "invalidBody": "Humiling ng bagong reset link mula sa sign-in form.",
+      "requestNew": "Bumalik sa sign in"
+    },
+    "errors": {
+      "generic": "May nangyaring mali. Pakisubukan muli.",
+      "signInFailed": "Hindi makapag-sign in. Pakisubukan muli.",
+      "signUpFailed": "Hindi magawa ang account mo. Pakisubukan muli.",
+      "googleFailed": "Hindi makapagpatuloy gamit ang Google. Pakisubukan muli.",
+      "resetFailed": "Hindi maipadala ang reset link. Pakisubukan muli.",
+      "updatePasswordFailed": "Hindi ma-update ang password mo. Pakisubukan muli.",
+      "invalidCredentials": "Mali ang email o password.",
+      "emailNotConfirmed": "Kumpirmahin muna ang email mo. Tingnan ang inbox para sa confirmation link.",
+      "emailInUse": "May account na gamit ang email na ito. Subukang mag-sign in na lang.",
+      "weakPassword": "Gumamit ng password na may hindi bababa sa 6 na character.",
+      "rateLimited": "Masyadong maraming pagtatangka. Maghintay sandali at subukan muli.",
+      "samePassword": "Pumili ng password na iba sa kasalukuyan mo.",
+      "linkExpired": "Invalid o expired na ang link na ito. Humiling ng bago."
+    }
   },
   "modes": {
     "pomodoro": "Pomodoro",
@@ -134,7 +220,11 @@
   },
   "tasks": {
     "title": "Mga gawain",
-    "subtitle": "Pumili ng isang gawain para pagtuunan. Naka-save ang bawat natapos na focus session kasama ang asignatura nito.",
+    "addTask": "Magdagdag ng gawain",
+    "menuLabel": "Mga opsyon sa gawain",
+    "clearCompleted": "Alisin ang natapos",
+    "clearCompletedConfirm": "Alisin ang lahat ng natapos na gawain? Mananatili sa history ang mga natapos na session.",
+    "closeForm": "Isara",
     "nameLabel": "Pangalan ng gawain",
     "namePlaceholder": "Ano ang ginagawa mo?",
     "subject": "Asignatura",
@@ -147,9 +237,7 @@
     "subjectColor": "Kulay ng asignatura",
     "addSubject": "Idagdag ang asignatura",
     "noSubject": "Walang asignatura",
-    "empty": "Wala pang gawain. Magdagdag ng isa at bibilangin ito ng timer para sa iyo.",
     "active": "Focus",
-    "focusingOn": "Focus: {{name}}",
     "progress": "{{done}} sa {{estimate}} pomodoro",
     "markDone": "Markahan na tapos ang gawain",
     "markNotDone": "Markahan na hindi pa tapos ang gawain",
@@ -238,7 +326,6 @@
   },
   "landing": {
     "pageTitle": "PUMOPOKUS — Pomodoro timer para sa mga estudyanteng Pilipino",
-    "guideLink": "Basahin ang gabay sa pag-aaral",
     "eyebrow": "Para sa mga estudyanteng Pilipino",
     "intro": {
       "title": "Pomodoro timer para sa pokus na pag-aaral",

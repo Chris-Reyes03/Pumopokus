@@ -6,7 +6,7 @@ import { MAX_ESTIMATE, MAX_SUBJECT_NAME, MAX_TASK_NAME, MIN_ESTIMATE } from '../
 import Button from '../ui/Button'
 import SubjectSelect from './SubjectSelect'
 
-export default function TaskForm() {
+export default function TaskForm({ onDone, onClose }) {
   const { t } = useTranslation()
   const subjects = useTaskStore((state) => state.subjects)
   const addTask = useTaskStore((state) => state.addTask)
@@ -25,6 +25,9 @@ export default function TaskForm() {
     if (!task) return
     setName('')
     setEstimate(1)
+    setSubjectOpen(false)
+    setSubjectName('')
+    onDone?.()
   }
 
   const handleAddSubject = () => {
@@ -36,7 +39,10 @@ export default function TaskForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="mt-4">
+    <form
+      onSubmit={handleSubmit}
+      className="mt-3 rounded-control border border-on-page/15 bg-black/10 p-3 dark:bg-white/5"
+    >
       <label htmlFor="task-name" className="sr-only">
         {t('tasks.nameLabel')}
       </label>
@@ -47,7 +53,7 @@ export default function TaskForm() {
         maxLength={MAX_TASK_NAME}
         placeholder={t('tasks.namePlaceholder')}
         autoComplete="off"
-        className="h-11 w-full rounded-control border border-paper-line bg-paper-raised px-3 text-sm text-on-paper placeholder:text-on-paper-muted"
+        className="h-10 w-full rounded-control border border-paper-line bg-paper-raised px-3 text-sm text-on-paper placeholder:text-on-paper-muted"
       />
 
       <div className="mt-2 flex flex-wrap items-center gap-2">
@@ -59,7 +65,7 @@ export default function TaskForm() {
           className="min-w-32 flex-1"
         />
 
-        <label className="flex items-center gap-1.5 text-xs font-medium text-on-paper-muted">
+        <label className="flex items-center gap-1.5 text-xs font-medium text-on-page-muted">
           {t('tasks.estimate')}
           <input
             type="number"
@@ -70,16 +76,6 @@ export default function TaskForm() {
             className="h-11 w-16 rounded-control border border-paper-line bg-paper-raised px-2 text-center text-sm text-on-paper"
           />
         </label>
-
-        <Button
-          type="submit"
-          variant="accent"
-          size="md"
-          disabled={!name.trim()}
-          className="flex-1 sm:flex-none"
-        >
-          {t('tasks.addAction')}
-        </Button>
       </div>
 
       <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
@@ -87,10 +83,21 @@ export default function TaskForm() {
           type="button"
           onClick={() => setSubjectOpen((open) => !open)}
           aria-expanded={subjectOpen}
-          className="rounded-md text-xs font-semibold text-tomato transition-colors hover:opacity-80"
+          className="rounded-md text-xs font-semibold text-on-page transition-opacity hover:opacity-80"
         >
           {subjectOpen ? t('tasks.cancel') : t('tasks.newSubject')}
         </button>
+
+        <div className="ml-auto flex items-center gap-2">
+          {onClose ? (
+            <Button type="button" variant="outline" size="sm" onClick={onClose}>
+              {t('tasks.closeForm')}
+            </Button>
+          ) : null}
+          <Button type="submit" variant="primary" size="sm" disabled={!name.trim()}>
+            {t('tasks.addAction')}
+          </Button>
+        </div>
       </div>
 
       {subjectOpen ? (
