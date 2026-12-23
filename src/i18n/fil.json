@@ -399,11 +399,7 @@
       "groups": [
         {
           "title": "Sabay mag-aral",
-          "items": [
-            "Accounts at cloud sync",
-            "Study groups at live rooms",
-            "Leaderboards kasama ang mga kaibigan"
-          ]
+          "items": ["Study groups at live rooms", "Leaderboards kasama ang mga kaibigan"]
         },
         {
           "title": "PUMOPOKUS Pro",
@@ -413,10 +409,6 @@
             "Walang limitasyong rooms",
             "Mas malaking koleksyon ng quotes"
           ]
-        },
-        {
-          "title": "I-install at offline",
-          "items": ["Installable na web app", "Offline na timer at settings"]
         }
       ]
     },

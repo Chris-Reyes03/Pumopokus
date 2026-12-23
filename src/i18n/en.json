@@ -399,11 +399,7 @@
       "groups": [
         {
           "title": "Study together",
-          "items": [
-            "Accounts and cloud sync",
-            "Study groups and live rooms",
-            "Leaderboards with friends"
-          ]
+          "items": ["Study groups and live rooms", "Leaderboards with friends"]
         },
         {
           "title": "PUMOPOKUS Pro",
@@ -413,10 +409,6 @@
             "Unlimited rooms",
             "A larger quote collection"
           ]
-        },
-        {
-          "title": "Install and offline",
-          "items": ["Installable web app", "Offline timer and settings"]
         }
       ]
     },

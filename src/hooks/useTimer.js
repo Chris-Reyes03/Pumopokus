@@ -10,7 +10,7 @@ import { createId } from '../utils/id'
 import { getRandomQuote } from '../utils/quotes'
 
 function recordCompletedFocus(state) {
-  const endedAt = new Date()
+  const endedAt = new Date(state.endAt ?? Date.now())
   const taskState = useTaskStore.getState()
   const activeTask = taskState.tasks.find((task) => task.id === taskState.activeTaskId) ?? null
 
@@ -33,6 +33,8 @@ export function useTimer() {
 
   useEffect(() => {
     if (status !== 'running') return undefined
+    const initialState = useTimerStore.getState()
+    let suppressFeedback = Boolean(initialState.endAt && initialState.endAt <= Date.now())
 
     const check = () => {
       const state = useTimerStore.getState()
@@ -45,7 +47,10 @@ export function useTimer() {
       }
 
       const completed = state.finishRound()
+      const restoredExpired = suppressFeedback
+      suppressFeedback = false
       if (completed?.completedMode === MODES.pomodoro) recordCompletedFocus(state)
+      if (restoredExpired) return
       import('../services/chime')
         .then(({ playChime }) => playChime(useSettingsStore.getState().soundVolumes.chime))
         .catch(() => undefined)

@@ -55,7 +55,7 @@ enable accounts. Without them the app stays local-only and every feature still w
 - Pomodoro 25 / Short break 5 / Long break 15, each with its own color identity
 - Start, pause, resume, reset, skip, auto-switch, optional auto-start
 - Automatic long break after a configurable number of focus rounds (1–12, default 4)
-- Timestamp-based timer (`endAt`), so it stays accurate in background tabs
+- Timestamp-based timer (`endAt`), so it stays accurate in background tabs and restores the round after a reload (`pumopokus.timer`)
 - Remaining time in the browser tab title and a soft synthesized chime at round end
 - Custom durations (1–90 min), long-break interval, and auto-start toggles, persisted to localStorage
 - Light / dark / system themes; English / Filipino UI with all strings in i18n
@@ -230,7 +230,8 @@ fonts are the fallback, so no request to a font CDN is made.
 8. Change durations while idle (timer updates immediately) and while running (current round is
    unaffected, next round uses the new length).
 9. Reload the page: theme, language, durations, long-break interval, auto-start, chime volume,
-   tasks, active task, session history, and exam date persist. The timer itself resets.
+   tasks, active task, session history, exam date, and the timer round persist. A running timer
+   continues from its saved end time; a paused timer keeps its remaining time.
 10. Switch theme (light/dark/system) and language in both the header and the Settings dialog;
     layout at 320 px wide must not overflow. Enable reduced motion in the OS and confirm
     transitions stop.
@@ -413,7 +414,6 @@ local calendar dates, so daylight-saving changes cannot shift the result.
 | Supabase auth/data (Phase 7)          | Optional; off unless `VITE_SUPABASE_*` are set. Local storage remains the offline source of truth                                       |
 | Payments (Phase 8)                    | Not started                                                                                                                             |
 | Multi-device merge conflicts          | Last-write-wins per task; a delete synced from another device is not merged back into an open tab                                       |
-| Timer restore after reload            | Deferred; the running timer still resets on reload                                                                                      |
 | Notifications while the app is closed | Out of scope; the timer is client-side and closed-tab notifications would need a push server                                            |
 | Study-sound playback verification     | Follow-up after Phase 6; see “Fix after Phase 6”                                                                                        |
 | Ambient audio samples                 | Not used. Study sounds are generated with the Web Audio API, so no audio files or licenses are needed and nothing is fetched at runtime |

@@ -1,4 +1,12 @@
-import { DEFAULT_DURATIONS, LONG_BREAK_INTERVAL, MODES } from '../constants/modes'
+import {
+  DEFAULT_DURATIONS,
+  LONG_BREAK_INTERVAL,
+  MAX_LONG_BREAK_INTERVAL,
+  MODE_LIST,
+  MODES,
+} from '../constants/modes'
+
+const TIMER_STATUSES = ['idle', 'running', 'paused']
 
 export function minutesToMs(minutes) {
   return Math.round(minutes * 60 * 1000)
@@ -49,4 +57,65 @@ export function resolveTheme(theme, prefersDark) {
 export function getDurationMs(durations, mode) {
   const minutes = durations?.[mode]
   return minutesToMs(Number.isFinite(minutes) ? minutes : DEFAULT_DURATIONS[mode])
+}
+
+export function normalizeTimerState(raw, durations, now = Date.now()) {
+  if (!raw || typeof raw !== 'object') return null
+
+  const mode = MODE_LIST.includes(raw.mode) ? raw.mode : MODES.pomodoro
+  const fallbackDuration = getDurationMs(durations, mode)
+  const durationMs =
+    Number.isFinite(raw.durationMs) && raw.durationMs > 0 ? raw.durationMs : fallbackDuration
+  const pomodorosInCycle = Number.isInteger(raw.pomodorosInCycle)
+    ? Math.min(MAX_LONG_BREAK_INTERVAL, Math.max(0, raw.pomodorosInCycle))
+    : 0
+  const status = TIMER_STATUSES.includes(raw.status) ? raw.status : 'idle'
+
+  const idle = {
+    mode,
+    status: 'idle',
+    endAt: null,
+    startedAt: null,
+    durationMs: fallbackDuration,
+    remainingMs: fallbackDuration,
+    pomodorosInCycle,
+  }
+
+  if (status === 'idle') return idle
+
+  if (status === 'running') {
+    if (!Number.isFinite(raw.endAt)) return idle
+    return {
+      mode,
+      status: 'running',
+      endAt: raw.endAt,
+      startedAt: Number.isFinite(raw.startedAt) ? raw.startedAt : null,
+      durationMs,
+      remainingMs: Math.min(durationMs, Math.max(0, raw.endAt - now)),
+      pomodorosInCycle,
+    }
+  }
+
+  if (!Number.isFinite(raw.remainingMs) || raw.remainingMs <= 0) return idle
+  return {
+    mode,
+    status: 'paused',
+    endAt: null,
+    startedAt: Number.isFinite(raw.startedAt) ? raw.startedAt : null,
+    durationMs,
+    remainingMs: Math.min(durationMs, raw.remainingMs),
+    pomodorosInCycle,
+  }
+}
+
+export function pickTimerState(state) {
+  return {
+    mode: state.mode,
+    status: state.status,
+    endAt: state.endAt,
+    startedAt: state.startedAt,
+    durationMs: state.durationMs,
+    remainingMs: state.remainingMs,
+    pomodorosInCycle: state.pomodorosInCycle,
+  }
 }

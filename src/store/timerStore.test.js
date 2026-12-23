@@ -1,5 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { MODES } from '../constants/modes'
+import { loadTimerState } from '../services/storage'
+import { normalizeTimerState } from '../utils/timer'
 import { useSettingsStore } from './settingsStore'
 import { createInitialTimerState, useTimerStore } from './timerStore'
 
@@ -23,6 +25,7 @@ function resetStores(overrides = {}) {
 
 describe('timerStore', () => {
   beforeEach(() => {
+    localStorage.clear()
     vi.useFakeTimers()
     vi.setSystemTime(new Date('2026-11-23T08:00:00.000Z'))
     resetStores()
@@ -222,6 +225,22 @@ describe('timerStore', () => {
 
     useTimerStore.getState().setMode('nap')
     expect(useTimerStore.getState().mode).toBe(MODES.longBreak)
+  })
+
+  it('persists timer actions so a reload can restore the round', () => {
+    useTimerStore.getState().start()
+    vi.setSystemTime(Date.now() + 20_000)
+    useTimerStore.getState().pause()
+
+    const saved = loadTimerState()
+    expect(saved).toMatchObject({
+      status: 'paused',
+      remainingMs: 40_000,
+      startedAt: Date.now() - 20_000,
+    })
+
+    const restored = normalizeTimerState(saved, DURATIONS, Date.now())
+    expect(restored).toMatchObject({ status: 'paused', remainingMs: 40_000 })
   })
 
   it('applies new durations immediately only while idle', () => {

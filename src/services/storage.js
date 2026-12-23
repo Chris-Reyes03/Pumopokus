@@ -9,6 +9,7 @@ export const STORAGE_KEYS = {
   tasks: 'pumopokus.tasks',
   sessions: 'pumopokus.sessions',
   exam: 'pumopokus.exam',
+  timer: 'pumopokus.timer',
 }
 
 const STORAGE_ROOT = 'pumopokus'
@@ -36,12 +37,12 @@ function getStorage() {
   }
 }
 
-export function readVersioned(key) {
+function readEnvelope(key) {
   const storage = getStorage()
   if (!storage) return null
 
   try {
-    const raw = storage.getItem(scopedKey(key))
+    const raw = storage.getItem(key)
     if (!raw) return null
     const envelope = JSON.parse(raw)
     if (!envelope || typeof envelope !== 'object') return null
@@ -52,13 +53,13 @@ export function readVersioned(key) {
   }
 }
 
-export function writeVersioned(key, data) {
+function writeEnvelope(key, data) {
   const storage = getStorage()
   if (!storage) return false
 
   try {
     storage.setItem(
-      scopedKey(key),
+      key,
       JSON.stringify({
         schemaVersion: STORAGE_SCHEMA_VERSION,
         data,
@@ -69,6 +70,14 @@ export function writeVersioned(key, data) {
   } catch {
     return false
   }
+}
+
+export function readVersioned(key) {
+  return readEnvelope(scopedKey(key))
+}
+
+export function writeVersioned(key, data) {
+  return writeEnvelope(scopedKey(key), data)
 }
 
 export function loadSettings() {
@@ -101,4 +110,12 @@ export function loadExam() {
 
 export function saveExam(exam) {
   return writeVersioned(STORAGE_KEYS.exam, normalizeExam(exam))
+}
+
+export function loadTimerState() {
+  return readEnvelope(STORAGE_KEYS.timer)
+}
+
+export function saveTimerState(state) {
+  return writeEnvelope(STORAGE_KEYS.timer, state)
 }

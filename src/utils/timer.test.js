@@ -6,6 +6,7 @@ import {
   getRemainingFraction,
   getSkipTransition,
   minutesToMs,
+  normalizeTimerState,
   resolveTheme,
 } from './timer'
 
@@ -122,6 +123,103 @@ describe('getRemainingFraction', () => {
     expect(getRemainingFraction(30_000, 0)).toBe(0)
   })
 })
+
+describe('normalizeTimerState', () => {
+  const durations = { pomodoro: 25, shortBreak: 5, longBreak: 15 }
+  const now = 1_000_000
+
+  it('restores a running round from its absolute end timestamp', () => {
+    const state = normalizeTimerState(
+      {
+        mode: MODES.pomodoro,
+        status: 'running',
+        endAt: now + 30_000,
+        startedAt: now - 30_000,
+        durationMs: 60_000,
+        remainingMs: 60_000,
+        pomodorosInCycle: 2,
+      },
+      durations,
+      now,
+    )
+
+    expect(state).toMatchObject({
+      mode: MODES.pomodoro,
+      status: 'running',
+      endAt: now + 30_000,
+      startedAt: now - 30_000,
+      durationMs: 60_000,
+      remainingMs: 30_000,
+      pomodorosInCycle: 2,
+    })
+  })
+
+  it('clamps an expired running round to zero so it can complete', () => {
+    const state = normalizeTimerState(
+      {
+        mode: MODES.pomodoro,
+        status: 'running',
+        endAt: now - 5_000,
+        durationMs: 60_000,
+        pomodorosInCycle: 1,
+      },
+      durations,
+      now,
+    )
+
+    expect(state.status).toBe('running')
+    expect(state.remainingMs).toBe(0)
+  })
+
+  it('restores paused remaining time and clamps invalid values', () => {
+    const paused = normalizeTimerState(
+      {
+        mode: MODES.shortBreak,
+        status: 'paused',
+        remainingMs: 90_000,
+        durationMs: 60_000,
+        pomodorosInCycle: 50,
+      },
+      durations,
+      now,
+    )
+    expect(paused).toMatchObject({
+      status: 'paused',
+      remainingMs: 60_000,
+      pomodorosInCycle: 12,
+    })
+
+    expect(normalizeTimerState({ status: 'paused', remainingMs: 0 }, durations, now)).toMatchObject(
+      { status: 'idle', remainingMs: millisecondsForMinutes(25) },
+    )
+  })
+
+  it('falls back to a fresh idle round for invalid data', () => {
+    expect(normalizeTimerState(null, durations, now)).toBeNull()
+    expect(normalizeTimerState({ status: 'running' }, durations, now)).toMatchObject({
+      mode: MODES.pomodoro,
+      status: 'idle',
+      durationMs: millisecondsForMinutes(25),
+      remainingMs: millisecondsForMinutes(25),
+    })
+    expect(
+      normalizeTimerState(
+        { mode: MODES.longBreak, status: 'idle', pomodorosInCycle: 3 },
+        durations,
+        now,
+      ),
+    ).toMatchObject({
+      mode: MODES.longBreak,
+      status: 'idle',
+      durationMs: millisecondsForMinutes(15),
+      pomodorosInCycle: 3,
+    })
+  })
+})
+
+function millisecondsForMinutes(minutes) {
+  return minutes * 60_000
+}
 
 describe('resolveTheme', () => {
   it('resolves system preference', () => {

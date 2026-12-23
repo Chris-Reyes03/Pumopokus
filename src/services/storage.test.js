@@ -2,7 +2,9 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import {
   STORAGE_KEYS,
   loadSettings,
+  loadTimerState,
   readVersioned,
+  saveTimerState,
   setStorageNamespace,
   writeVersioned,
 } from './storage'
@@ -57,6 +59,15 @@ describe('versioned storage', () => {
 
     localStorage.setItem(STORAGE_KEYS.settings, 'broken')
     expect(loadSettings().durations.pomodoro).toBe(25)
+  })
+
+  it('keeps timer state device-wide outside the account namespace', () => {
+    saveTimerState({ marker: 'timer' })
+
+    setStorageNamespace('user-1')
+    expect(loadTimerState()).toEqual({ marker: 'timer' })
+    expect(localStorage.getItem('pumopokus.timer')).toBeTruthy()
+    expect(localStorage.getItem('pumopokus.user-1.timer')).toBeNull()
   })
 
   it('keeps guest and account keys separate', () => {
